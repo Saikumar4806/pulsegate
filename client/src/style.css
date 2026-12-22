@@ -1,0 +1,8 @@
+body{margin:0;background:#0f2233;color:#e6f0f7;font-family:system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px}
+button,input{font:inherit;padding:8px 12px;margin:4px 6px 4px 0}
+article{border-top:1px solid #35526b;padding:12px 0}
+svg{width:100%;background:#091724}
+polyline{fill:none;stroke:#5fd0a5;stroke-width:1.5}
+.limited polyline{stroke:#ffb347}
+[role=alert]{color:#ff9d9d}
