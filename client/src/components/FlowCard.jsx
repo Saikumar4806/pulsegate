@@ -5,7 +5,7 @@ export default function FlowCard({ flow: f, onOverride }) {
         <article className={f.limitPercent < 100 ? 'limited' : ''}>
           <h2>{f.source}: {f.limitPercent}% of bandwidth allowed</h2>
           <Trace samples={f.samples} />
-          <p>Band {f.band} of 5, score {f.score}. {f.bursts} bursts, high {Math.round(f.duty * 100)}% of the time, spacing regularity {f.regularity}.</p>
+          <p>Band {f.band} of 5, score {f.score}. {f.bursts} {f.bursts === 1 ? 'burst' : 'bursts'}, high {Math.round(f.duty * 100)}% of the time, spacing regularity {f.regularity}.</p>
           {f.overrides.map(o => <p key={o._id}>Changed from {o.from}% to {o.to}%: {o.reason}</p>)}
           {f.limitPercent < 100 && (
             <form onSubmit={e => onOverride(e, f._id)}>
