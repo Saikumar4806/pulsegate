@@ -83,3 +83,43 @@ An AI assistant generated the initial code. I then ran it and used Code0 (with C
 - How it helped: Proposed a plan, which I approved, then edited traffic.js and ran the client build.
 - What I verified: Clicked the button and checked the bursts and limit.
 - Outcome: A fourth traffic type to test the detector.
+
+## Setup and run
+
+Requires Node.js 20+ and MongoDB (local or Atlas). Commands are for Windows PowerShell.
+
+1. Server:
+
+```powershell
+cd server
+npm install
+Copy-Item .env.example .env
+# set MONGO_URI in .env
+npm run dev
+```
+
+2. Client, in a second terminal from the project root:
+
+```powershell
+cd client
+npm install
+npm run dev
+```
+
+3. Open http://localhost:5173
+4. Tests: run `npm test` in `server`
+
+## Known limitations
+
+- Traffic is simulated; limits are suggested, not enforced on a real network.
+- Detection is rule-based and not validated on real attack traffic.
+
+## AI development experience (Code0)
+
+I used Code0 and checked its answers against the code.
+
+1. Traced the override from FlowCard.jsx to MongoDB; the cited lines matched.
+2. Fixed the "1 bursts" label; checked the changed line.
+3. Added the Slow pulse traffic option after approving Code0's plan.
+4. Asked what breaks if limitFor changes; part of its claim about the tests was wrong.
+5. Asked for setup steps and compared them with the README and config.
